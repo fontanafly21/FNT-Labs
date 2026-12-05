@@ -93,17 +93,18 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}p{margin:0}
 .rows{display:flex;flex-direction:column;gap:6px}.row{display:flex;align-items:center;gap:10px;background:#0f1113;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--mist)}
 .row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row em{font-style:normal;font-size:10.5px;padding:2px 8px;border-radius:99px;background:var(--volt-d);color:var(--volt);white-space:nowrap}.row em.w{background:rgba(255,255,255,.07);color:var(--muted)}
 .meter{height:5px;border-radius:5px;background:#24282e;overflow:hidden;width:34%;flex:none}.meter i{display:block;height:100%;background:var(--volt);border-radius:5px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.phone{position:absolute;right:0;bottom:0;width:38%;aspect-ratio:9/18.5;border-radius:34px;background:#08090a;border:1px solid var(--line2);padding:9px;box-shadow:0 60px 90px -30px rgba(0,0,0,.9),-20px 0 60px -30px rgba(183,255,60,.25);transform:translateZ(60px)}
+.phone{position:absolute;right:0;bottom:0;width:41%;aspect-ratio:9/18.5;border-radius:34px;background:#08090a;border:1px solid var(--line2);padding:9px;box-shadow:0 60px 90px -30px rgba(0,0,0,.9),-20px 0 60px -30px rgba(183,255,60,.25);transform:translateZ(60px)}
 .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;background:#fafaf8;color:#14161a}
-.notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:12px;background:#08090a;z-index:3}
+.notch{position:absolute;top:2.4cqw;left:50%;transform:translateX(-50%);width:31%;height:7.5cqw;border-radius:5cqw;background:#08090a;z-index:3;pointer-events:none}
 .fade{animation:fd .55s cubic-bezier(.2,.7,.2,1) both}@keyframes fd{from{opacity:0;transform:translateY(10px)}}
 .tabs{position:absolute;left:0;bottom:-6px;display:flex;flex-wrap:wrap;gap:6px;max-width:58%}
 .tab{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(19,21,24,.92);color:var(--mist);font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-.tab.on{background:var(--fg);color:var(--on);border-color:var(--fg)}.tab.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--volt);animation:tb 4.6s linear both}@keyframes tb{from{width:0}to{width:100%}}
-.demo-note{position:absolute;right:0;top:0;font-size:12px;color:var(--muted)}
+.tab.on{background:var(--fg);color:var(--on);border-color:var(--fg)}.tab.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--volt);animation:tb 6s linear both}@keyframes tb{from{width:0}to{width:100%}}
+.tab.on.stop::after{animation:none;width:100%}.row.new{animation:rn .5s cubic-bezier(.2,.7,.2,1);border-color:rgba(183,255,60,.4)}@keyframes rn{from{opacity:0;transform:translateY(-8px)}}.kpi.flash{animation:kf .7s}@keyframes kf{30%{border-color:var(--volt);background:rgba(183,255,60,.12)}}
+.demo-note{position:absolute;right:0;top:0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}.demo-note i{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 rgba(183,255,60,.6);animation:pu 1.8s infinite}@keyframes pu{70%{box-shadow:0 0 0 8px rgba(183,255,60,0)}}
 @supports not (aspect-ratio:1/1){.stage{height:min(82vw,520px)}.phone{height:88%}.sim-ph .phone{height:620px;max-height:150vw}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:110px}.stage{max-width:560px;width:100%;margin:10px auto 40px}}
-@media(max-width:520px){.phone{width:46%;border-radius:26px;padding:6px}.scr{border-radius:21px}.brw{width:90%;height:62%}.tabs{max-width:100%;bottom:-48px}.stage{margin-bottom:70px}.tab{padding:0 11px;font-size:12px;min-height:34px}.pane{grid-template-columns:1fr}.side{display:none}}
+@media(max-width:520px){.stage{aspect-ratio:1/1.08}.demo-note{font-size:12px}.phone{width:49%;border-radius:26px;padding:6px}.scr{border-radius:21px}.brw{width:90%;height:62%}.tabs{max-width:100%;bottom:-48px}.stage{margin-bottom:70px}.tab{padding:0 11px;font-size:12px;min-height:34px}.pane{grid-template-columns:1fr}.side{display:none}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -118,7 +119,7 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}p{margin:0}
       <ul class="ticks rv"><li>Pronto para o celular</li><li>Botão de WhatsApp</li><li>Aparece no Google</li><li>Suporte depois da entrega</li></ul>
     </div>
     <div class="stage rv" id="stage" aria-label="Demonstração: painel do dono no computador e site do cliente no celular">
-      <span class="demo-note">Demonstração com dados de exemplo</span>
+      <span class="demo-note"><i></i>Toque no celular para testar · dados de exemplo</span>
       <div class="rig" id="rig">
         <div class="brw">
           <div class="bar"><i></i><i></i><i></i><div class="url" id="hUrl">painel.seunegocio.com.br</div></div>
@@ -226,11 +227,12 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}p{margin:0}
 .sim-ph::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(183,255,60,.25)),transparent 65%);filter:blur(20px);transition:background .5s}
 .sim-ph .phone{position:relative;width:min(320px,82%);transform:none;right:auto;bottom:auto}
 .sim-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px}
-@media(max-width:860px){.sim{grid-template-columns:1fr}.sim-ph{order:-1}}
+@media(max-width:860px){.sim{grid-template-columns:1fr}.sim-r{order:-1}.sim-ph .phone{width:min(270px,68%)}}
 /* telas do celular (claras, como site do cliente) — escalam com a largura da tela */
 .scr{container-type:inline-size}
 .s{height:100%;display:flex;flex-direction:column;font-family:var(--fb);font-size:11px;font-size:5cqw;line-height:1.3;overflow:hidden}.s>*{flex:none}
-.s-top{display:flex;align-items:center;justify-content:space-between;padding:2.7em 1.27em .9em}.s-top b{font:800 1.18em/1.1 var(--fd);font-variation-settings:"wdth" 112;letter-spacing:-.01em;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s-top i{width:1.45em;height:.9em;border-block:.18em solid currentColor;position:relative}.s-top i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .09em);border-top:.18em solid currentColor}
+.s-stat{display:flex;align-items:center;justify-content:space-between;height:2.9em;padding:0 1.9em;font-size:.82em;font-weight:800;flex:none}.s-stat i{display:block;width:1.9em;height:.95em;border:.14em solid currentColor;border-radius:.3em;position:relative}.s-stat i::after{content:"";position:absolute;top:.12em;right:.5em;bottom:.12em;left:.12em;background:currentColor;border-radius:.1em}
+.s{position:relative}.s-top{display:flex;align-items:center;justify-content:space-between;padding:.55em 1.27em .8em}.s-top b{font:800 1.18em/1.1 var(--fd);font-variation-settings:"wdth" 112;letter-spacing:-.01em;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s-top i{width:1.45em;height:.9em;border-block:.18em solid currentColor;position:relative}.s-top i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .09em);border-top:.18em solid currentColor}
 .s-hero{margin:0 .9em;border-radius:1.45em;padding:1.45em 1.27em;color:#fff;background:var(--ac);position:relative;overflow:hidden}
 .s-hero::after{content:"";position:absolute;right:-2.7em;top:-2.7em;width:10em;height:10em;border-radius:50%;background:rgba(255,255,255,.14)}
 .s-hero small{font-size:.86em;opacity:.85;font-weight:700}.s-hero h6{margin:.35em 0 .9em;font:850 1.55em/1.05 var(--fd);font-variation-settings:"wdth" 112}
@@ -239,10 +241,13 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}p{margin:0}
 .s-list{padding:0 .9em;display:flex;flex-direction:column;gap:.64em}
 .s-it{display:flex;align-items:center;gap:.8em;background:#fff;border:1px solid #eceae4;border-radius:1.1em;padding:.72em}
 .s-it .th{width:3.1em;height:3.1em;border-radius:.8em;background:var(--ac);opacity:.18;flex:none}.s-it p{flex:1;line-height:1.25;min-width:0}.s-it p small{display:block;color:#7a7f86;font-size:.86em}
-.s-it .ad{width:2em;height:2em;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1em;flex:none}
-.s-grid{padding:0 .9em;display:grid;grid-template-columns:1fr 1fr;gap:.64em}.s-grid div{background:#fff;border:1px solid #eceae4;border-radius:1.1em;padding:.55em}.s-grid div i{display:block;aspect-ratio:1.3;border-radius:.72em;background:var(--ac);opacity:.18;margin-bottom:.45em}
-.s-slots{padding:0 .9em;display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}.s-slots span{text-align:center;padding:.64em 0;border-radius:.8em;border:1px solid #e3e1db;font-weight:700;font-size:.9em}.s-slots span.on{background:var(--ac);border-color:var(--ac);color:#fff}.s-slots span.x{opacity:.35;text-decoration:line-through}
-.s-wa{margin:auto .9em 1.1em;background:#1fa855;color:#fff;border-radius:1.1em;padding:.9em;text-align:center;font-weight:800;font-size:1em;display:flex;align-items:center;justify-content:center;gap:.5em}.s-wa svg{width:1.1em;height:1.1em}
+.ad{width:2em;height:2em;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1em;flex:none;border:0;padding:0;cursor:pointer;transition:transform .2s,background .2s;font-family:inherit}.ad:active{transform:scale(.85)}.ad.ok{background:#1fa855}
+.bag{position:relative;width:1.9em;height:1.9em;display:grid;place-items:center}.bag svg{width:1.45em;height:1.45em}.bag em{position:absolute;top:-.35em;right:-.45em;min-width:1.35em;height:1.35em;padding:0 .3em;border-radius:99px;background:var(--ac);color:#fff;font-style:normal;font-size:.72em;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.bag em.v{transform:scale(1)}.bag.bump{animation:bp .4s}@keyframes bp{40%{transform:scale(1.3) rotate(-8deg)}}
+.s-toast{position:absolute;left:50%;bottom:5.4em;transform:translate(-50%,1em);opacity:0;background:#14161a;color:#fff;font-weight:700;font-size:.86em;padding:.6em 1em;border-radius:99px;white-space:nowrap;transition:all .3s;pointer-events:none;z-index:4}.s-toast.v{opacity:1;transform:translate(-50%,0)}
+.tapdot{position:absolute;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;border-radius:50%;background:rgba(20,22,26,.25);border:.18em solid rgba(20,22,26,.55);pointer-events:none;z-index:5;opacity:0}.tapdot.go{animation:td .9s ease-out}@keyframes td{0%{opacity:0;transform:scale(1.6)}35%{opacity:1;transform:scale(1)}55%{transform:scale(.8)}100%{opacity:0;transform:scale(1.3)}}
+.s-grid{padding:0 .9em;display:grid;grid-template-columns:1fr 1fr;gap:.64em}.s-grid .gi{background:#fff;border:1px solid #eceae4;border-radius:1.1em;padding:.55em;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}.s-grid .gi .ad{position:absolute;right:.5em;top:.5em;width:1.7em;height:1.7em}.s-grid .gi i{display:block;aspect-ratio:1.3;border-radius:.72em;background:var(--ac);opacity:.18;margin-bottom:.45em}
+.s-slots{padding:0 .9em;display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}.s-slots button{font:inherit;color:inherit;background:#fff;cursor:pointer;transition:all .2s;text-align:center;padding:.64em 0;border-radius:.8em;border:1px solid #e3e1db;font-weight:700;font-size:.9em}.s-slots button.on{background:var(--ac);border-color:var(--ac);color:#fff}.s-slots button.x{cursor:not-allowed;opacity:.35;text-decoration:line-through}
+.s-wa{white-space:nowrap;cursor:pointer;transition:transform .2s;margin:auto .9em 1.1em;background:#1fa855;color:#fff;border-radius:1.1em;padding:.9em;text-align:center;font-weight:800;font-size:1em;display:flex;align-items:center;justify-content:center;gap:.5em}.s-wa svg{width:1.1em;height:1.1em}
 </style>
 <section class="band" id="simulador">
   <div class="wrap sim">
@@ -257,7 +262,7 @@ h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}p{margin:0}
         <div class="cta" style="margin-top:4px"><a class="btn p mag" id="sGo" href="#" target="_blank" rel="noopener">Quero um site assim <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
-    <div class="rv">
+    <div class="rv sim-r">
       <div class="sim-ph" id="simPh"><div class="phone"><div class="scr"><div class="notch"></div><div id="sPhone" style="height:100%"></div></div></div></div>
       <p class="sim-note">Prévia ilustrativa. O seu site é desenhado do zero para a sua marca.</p>
     </div>
@@ -506,11 +511,22 @@ const SEG={
 };
 const COLORS=["#e8572a","#1d1f24","#3b5bdb","#c2417a","#0f8a6a","#a46b1f"];
 const waIco='<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+const bagIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1.3 12H6.3z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>';
 const phone=(k,name,color)=>{const d=SEG[k],ac=color||d.c;let body="";
-  if(d.type==="list")body=`<div class="s-list">${d.items.map(([a,b])=>`<div class="s-it"><i class="th"></i><p>${a}<small>${b}</small></p><span class="ad">+</span></div>`).join("")}</div>`;
-  if(d.type==="slots")body=`<div class="s-slots">${d.slots.map(([t,c])=>`<span class="${c}">${t}</span>`).join("")}</div>`;
-  if(d.type==="grid")body=`<div class="s-grid">${d.items.map(a=>`<div><i></i>${a}</div>`).join("")}</div>`;
-  return `<div class="s fade" style="--ac:${ac}"><div class="s-top"><b>${esc(name||d.n)}</b><i></i></div><div class="s-hero"><small>${d.kick}</small><h6>${d.h}</h6><span>${d.b}</span></div><div class="s-sec">${d.sec}</div>${body}<div class="s-wa">${waIco}${d.wa}</div></div>`};
+  if(d.type==="list")body=`<div class="s-list">${d.items.map(([a,b])=>`<div class="s-it"><i class="th"></i><p>${a}<small>${b}</small></p><button type="button" class="ad" data-add="${a}" aria-label="Adicionar ${a}">+</button></div>`).join("")}</div>`;
+  if(d.type==="slots")body=`<div class="s-slots">${d.slots.map(([t,c])=>`<button type="button" class="${c==="x"?"x":""}" data-slot="${t}"${c==="x"?' aria-disabled="true"':""}>${t}</button>`).join("")}</div>`;
+  if(d.type==="grid")body=`<div class="s-grid">${d.items.map(a=>`<button type="button" class="gi" data-add="${a}"><i></i>${a}<span class="ad">+</span></button>`).join("")}</div>`;
+  return `<div class="s fade" style="--ac:${ac}" data-k="${k}" data-n="0"><div class="s-stat"><span>9:41</span><i></i></div><div class="s-top"><b>${esc(name||d.n)}</b><span class="bag">${bagIco}<em>0</em></span></div><div class="s-hero"><small>${d.kick}</small><h6>${d.h}</h6><span>${d.b}</span></div><div class="s-sec">${d.sec}</div>${body}<div class="s-wa">${waIco}<span class="wt">${d.wa}</span></div><div class="s-toast"></div><div class="tapdot"></div></div>`};
+/* interação dentro do celular */
+const wirePhone=(box,onAct)=>{box.addEventListener("click",e=>{const s=box.querySelector(".s");if(!s)return;const d=SEG[s.dataset.k];
+  const a=e.target.closest("[data-add]"),sl=e.target.closest("[data-slot]");let msg="",act=null;
+  if(a){const n=+s.dataset.n+1;s.dataset.n=n;const em=s.querySelector(".bag em");em.textContent=n;em.classList.add("v");const bag=s.querySelector(".bag");bag.classList.remove("bump");void bag.offsetWidth;bag.classList.add("bump");
+    const b=a.classList.contains("ad")?a:a.querySelector(".ad");b.classList.add("ok");b.textContent="✓";setTimeout(()=>{b.classList.remove("ok");b.textContent="+"},900);
+    s.querySelector(".wt").textContent=`${d.wa} (${n})`;msg=`${a.dataset.add} adicionado`;act=["add",a.dataset.add]}
+  else if(sl){if(sl.classList.contains("x")){msg="Horário já ocupado"}else{s.querySelectorAll("[data-slot]").forEach(x=>x.classList.toggle("on",x===sl));s.querySelector(".wt").textContent=`Agendar às ${sl.dataset.slot}`;msg=`Horário ${sl.dataset.slot} reservado`;act=["slot",sl.dataset.slot]}}
+  else if(e.target.closest(".s-wa")){const w=s.querySelector(".s-wa");w.style.transform="scale(.95)";setTimeout(()=>w.style.transform="",180);msg="Abrindo o WhatsApp do negócio…"}
+  if(msg){const t=s.querySelector(".s-toast");t.textContent=msg;t.classList.add("v");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("v"),1500)}
+  if(act&&onAct)onAct(act,e.isTrusted)})};
 const panel=k=>{const p=SEG[k].panel;
   return `<div class="fade" style="display:flex;flex-direction:column;gap:12px"><h5>${p.t}</h5><div class="kpis">${p.k.map(([a,b])=>`<div class="kpi"><small>${a}</small><strong>${b}</strong></div>`).join("")}</div><div class="rows">${p.r.map(([a,b])=>b[0]==="m"&&/^m\d+$/.test(b)?`<div class="row"><span>${a}</span><div class="meter"><i style="width:${b.slice(1)}%"></i></div></div>`:`<div class="row"><span>${a}</span><em class="${/aguardando|novo/.test(b)?"w":""}">${b}</em></div>`).join("")}</div></div>`};
 
@@ -518,12 +534,29 @@ const panel=k=>{const p=SEG[k].panel;
 const keys=Object.keys(SEG);let hi=0,ht;
 const hTabs=$("#hTabs");
 hTabs.innerHTML=keys.map((k,i)=>`<button class="tab" role="tab" data-k="${k}" aria-selected="false">${SEG[k].l}</button>`).join("");
+let took=false,demoT;
+const stopAuto=()=>{took=true;clearTimeout(ht);clearTimeout(demoT);$$(".tab").forEach(t=>t.classList.add("stop"))};
 const showHero=i=>{hi=i;const k=keys[i];$("#hPhone").innerHTML=phone(k);$("#hPanel").innerHTML=panel(k);$("#hUrl").textContent=`${SEG[k].url}.seunegocio.com.br`;
-  $$(".tab").forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i)});
-  // reinicia a barrinha da aba
+  $$(".tab").forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i);t.classList.toggle("stop",took)});
   const on=$$(".tab")[i];on.classList.remove("on");void on.offsetWidth;on.classList.add("on");
-  clearTimeout(ht);if(!RM)ht=setTimeout(()=>showHero((hi+1)%keys.length),4600)};
-hTabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)showHero(keys.indexOf(b.dataset.k))});
+  clearTimeout(ht);clearTimeout(demoT);
+  if(!RM&&!took){demoT=setTimeout(tapDemo,1600);ht=setTimeout(()=>showHero((hi+1)%keys.length),6000)}};
+/* toque automático de demonstração */
+const tapDemo=()=>{const s=$("#hPhone .s");if(!s||took)return;const tg=s.querySelector("[data-add]")||[...s.querySelectorAll("[data-slot]")].find(x=>!x.classList.contains("x")&&!x.classList.contains("on"));if(!tg)return;
+  const box=s.getBoundingClientRect(),r=(tg.classList.contains("gi")?tg.querySelector(".ad"):tg).getBoundingClientRect(),dot=s.querySelector(".tapdot");
+  dot.style.left=(r.left-box.left+r.width/2)+"px";dot.style.top=(r.top-box.top+r.height/2)+"px";dot.classList.remove("go");void dot.offsetWidth;dot.classList.add("go");
+  setTimeout(()=>tg.click(),320)};
+/* o que acontece no celular aparece no painel do dono */
+const LBL={restaurante:n=>`Novo pedido · ${n}`,loja:n=>`Pedido no site · ${n}`,estetica:n=>`Agendamento · ${n}`};
+wirePhone($("#hPhone"),([type,val],real)=>{if(real&&!took)stopAuto();
+  const k=keys[hi],kp=$("#hPanel .kpi strong");if(kp){kp.textContent=(+kp.textContent||0)+1;const c=kp.parentElement;c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
+  const rows=$("#hPanel .rows");if(!rows)return;const label=type==="slot"?`${val} · Novo agendamento`:(LBL[k]||(n=>`Novo · ${n}`))(val);
+  rows.insertAdjacentHTML("afterbegin",`<div class="row new"><span>${esc(label)}</span><em>agora</em></div>`);while(rows.children.length>3)rows.lastElementChild.remove()});
+/* deslizar o celular para o lado troca de ramo */
+let sx=null;const hp=$("#hPhone");
+hp.addEventListener("pointerdown",e=>{sx=e.clientX});
+hp.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45){stopAuto();showHero((hi+(dx<0?1:keys.length-1))%keys.length)}});
+hTabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){stopAuto();showHero(keys.indexOf(b.dataset.k))}});
 showHero(0);
 const stage=$("#stage"),rig=$("#rig");
 if(!RM&&matchMedia("(hover:hover)").matches){stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rig.style.setProperty("--ry",`${-8+x*14}deg`);rig.style.setProperty("--rx",`${5-y*10}deg`)});
@@ -542,6 +575,7 @@ sSeg.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){sK=b.d
 sCol.addEventListener("click",e=>{const b=e.target.closest(".sw");if(b){sC=b.dataset.c;renderSim()}});
 let sT;sName.addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(renderSim,140)});
 renderSim();
+wirePhone($("#sPhone"));
 
 /* pacotes + Black Friday */
 const promoOn=()=>Date.now()<PROMO_END.getTime();
